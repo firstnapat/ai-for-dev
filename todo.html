@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo</title>
+  <link rel="stylesheet" href="todo.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>My Tasks</h1>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="work" role="tab">
+        <span class="dot"></span>Work
+        <span class="badge" id="badge-work">0</span>
+      </button>
+      <button class="tab" data-tab="private" role="tab">
+        <span class="dot"></span>Private
+        <span class="badge" id="badge-private">0</span>
+      </button>
+    </div>
+
+    <div class="add-form">
+      <div class="add-form-row">
+        <input class="input-text" id="task-input" type="text" placeholder="New task…" />
+        <input class="input-date" id="date-input" type="date" />
+        <button class="btn-add" id="add-btn" data-tab="work">Add</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats-bar"></div>
+
+    <div class="list-header">
+      <span class="list-label" id="list-label">Work</span>
+      <button class="btn-clear">Clear done</button>
+    </div>
+
+    <ul class="todo-list" id="todo-list"></ul>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
