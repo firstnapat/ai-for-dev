@@ -39,11 +39,14 @@ body {
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
-  /* Mobile: full-screen fixed layout */
   height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+
+#root {
+  display: contents;
 }
 
 button {
@@ -83,10 +86,7 @@ button {
 
 .stat--overdue { color: var(--danger); }
 
-/* Desktop tabs — hidden on mobile */
 .header-tabs { display: none; }
-
-/* Desktop add form — hidden on mobile */
 .add-form-desktop { display: none; }
 
 /* ─── Main / scroll area ────────────────────────────────────────────────────── */
@@ -97,7 +97,6 @@ button {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   padding: 14px 16px;
-  /* leave room for FAB + bottom nav */
   padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 80px);
 }
 
@@ -389,8 +388,8 @@ button {
   transition: opacity 0.15s, transform 0.1s;
   -webkit-tap-highlight-color: transparent;
 }
-.btn-submit:active     { transform: scale(0.98); opacity: 0.9; }
-.btn-submit.private    { background: var(--accent-private); }
+.btn-submit:active  { transform: scale(0.98); opacity: 0.9; }
+.btn-submit.private { background: var(--accent-private); }
 
 /* ─── Desktop overrides ≥ 640px ──────────────────────────────────────────────── */
 @media (min-width: 640px) {
@@ -401,13 +400,13 @@ button {
     display: block;
   }
 
-  /* Hide mobile-only elements */
+  #root { display: block; }
+
   .bottom-nav,
   .fab,
   .add-sheet,
   .sheet-backdrop { display: none !important; }
 
-  /* Header */
   .app-header {
     background: transparent;
     border-bottom: none;
@@ -418,7 +417,6 @@ button {
 
   .header-title { font-size: 2.2rem; }
 
-  /* Tabs */
   .header-tabs {
     display: flex;
     gap: 4px;
@@ -460,7 +458,6 @@ button {
   }
   .tab.active .badge { background: rgba(0,0,0,0.06); }
 
-  /* Desktop add form */
   .add-form-desktop {
     display: block;
     max-width: 600px;
@@ -511,10 +508,9 @@ button {
     white-space: nowrap;
     transition: opacity 0.15s;
   }
-  .btn-add:hover    { opacity: 0.85; }
-  .btn-add.private  { background: var(--accent-private); }
+  .btn-add:hover   { opacity: 0.85; }
+  .btn-add.private { background: var(--accent-private); }
 
-  /* Main */
   .app-main {
     max-width: 600px;
     margin: 16px auto 0;
@@ -522,7 +518,6 @@ button {
     overflow: visible;
   }
 
-  /* Hover states on desktop */
   .todo-check:hover { border-color: var(--text-2) !important; }
   .todo-item[data-tab="work"]    .todo-check:hover { border-color: var(--accent-work) !important; }
   .todo-item[data-tab="private"] .todo-check:hover { border-color: var(--accent-private) !important; }
